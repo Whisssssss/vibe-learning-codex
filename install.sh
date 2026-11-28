@@ -1,11 +1,11 @@
 #!/bin/bash
 # Vibe Learning：安装，或者更新到最新（只支持 Mac）。
 #
-#   curl -fsSL https://raw.githubusercontent.com/Tasihi89/vibe-learning/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Whisssssss/vibe-learning-codex/main/install.sh | bash
 #
 # 做的事：
-#   1. 确认这台 Mac 上装了 Claude Code
-#   2. 把程序放到 ~/.claude/skills/vibe-learning/（它同时是一个 Claude Code skill，打 /vibe-learning 就能用）
+#   1. 确认这台 Mac 上装了 Codex
+#   2. 把程序放到 ~/.vibe-learning/_app/（在这个目录开 Codex 会话可用 $vibe-learning）
 #   3. 找一个 18 版以上的 Node；没有就下载官方的一份，只放在 ~/.vibe-learning/_node/，不动系统
 #   4. 运行 setup.mjs：在「应用程序」里做 Vibe Learning 图标、桌面放一个快捷方式、打开首页
 # 学习记录在 ~/.vibe-learning/，更新时不动。
@@ -17,27 +17,27 @@ set -euo pipefail
 # 整个脚本包在 main 里：用 curl … | bash 运行时，bash 先读完整个脚本再执行
 main() {
 
-  REPO="Tasihi89/vibe-learning"
+  REPO="Whisssssss/vibe-learning-codex"
   BRANCH="main"
-  DIR="${VIBE_LEARNING_DIR:-$HOME/.claude/skills/vibe-learning}"
   DATA="${VIBE_LEARNING_HOME:-$HOME/.vibe-learning}"
+  DIR="${VIBE_LEARNING_DIR:-$DATA/_app}"
   NODE_MAJOR=22
 
   step() { printf '\n▶ %s\n' "$*"; }
   fail() { printf '\n✗ 没装好：%s\n' "$*" >&2; exit 1; }
 
-  [ "$(uname -s)" = "Darwin" ] || fail "Vibe Learning 目前只支持 Mac。"
+  [ "$(uname -s)" = "Darwin" ] || fail "这个安装脚本只在 Mac 上运行。Windows 下可在项目目录运行 node serve.mjs。"
 
-  # ---------- 1. Claude Code ----------
-  step "检查 Claude Code"
-  CLAUDE="$(command -v claude 2>/dev/null || true)"
-  for c in "$HOME/.local/bin/claude" "$HOME/.claude/local/claude" /opt/homebrew/bin/claude /usr/local/bin/claude; do
-    if [ -z "$CLAUDE" ] && [ -x "$c" ]; then CLAUDE="$c"; fi
+  # ---------- 1. Codex ----------
+  step "检查 Codex"
+  CODEX="$(command -v codex 2>/dev/null || true)"
+  for c in "$HOME/.local/bin/codex" /opt/homebrew/bin/codex /usr/local/bin/codex; do
+    if [ -z "$CODEX" ] && [ -x "$c" ]; then CODEX="$c"; fi
   done
-  [ -n "$CLAUDE" ] || fail "这台电脑上找不到 Claude Code。先装好它并登录（https://claude.com/claude-code），再运行一次。"
-  # 图标会记下现在的 PATH，确保里面有 claude
-  export PATH="$(dirname "$CLAUDE"):$PATH"
-  echo "  找到了：$CLAUDE"
+  [ -n "$CODEX" ] || fail "这台电脑上找不到 Codex。先装好它并登录（https://developers.openai.com/codex/cli），再运行一次。"
+  # 图标会记下现在的 PATH，确保里面有 codex
+  export PATH="$(dirname "$CODEX"):$PATH"
+  echo "  找到了：$CODEX"
 
   # ---------- 2. 程序 ----------
   step "下载 Vibe Learning"
